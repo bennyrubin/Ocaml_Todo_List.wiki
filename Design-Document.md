@@ -17,7 +17,7 @@ The Input module's purpose is to take the input from the user, and transform it 
 The NLP module will be used by the Input module. This module does a very simplified version of NLP that can parse commands from structured text. For example, instead of following a series of steps to add a new item, it could be added with one command: "add: Finish Homework by 11:00am Saturday", using certain pre-defined delimiters to parse the command. 
 
 # Todo List Module
-This module is responsible for actually holding the internal representation of the todo list. The todo-list type is outlined more in the TodoList Module Documentation page. This module will contain functions for updating the internal state of the list, and for persistence. Internally, todos will be sorted by due-date. 
+This module is responsible for actually holding the internal representation of the todo list. The todo-list type is outlined more in the TodoList Module Documentation page. This module will contain functions for updating the internal state of the list, and for persistence. Internally, todos will be sorted by due-date. In order to be able to manipulate the tasks with edits, crossing them out, etc. each should have some sort of unique identifier. This could simply be a number that increases. When we display the items, the user should have some way of referring to each item. 
 
 ## Persistence module 
 The Persistence module will be used by the todo-list module to keep todo-list items persistent throughout sessions. It will use the JSON format. It will periodically (after every command) write the todo-list object to a file. When the application starts up, it will first check if a todo-list exists, and load that into memory. 
